@@ -1,7 +1,7 @@
 import jwt, { JwtPayload } from 'jsonwebtoken';
-import dotenv from 'dotenv';
-
-dotenv.config();
+// dotenv is configured in index.ts, which is the application entry point.
+// avoid calling `dotenv.config()` here so we don't load the wrong file or
+// overwrite the previously loaded values.
 
 class Jwt {
     private jwtSecret: string;
@@ -36,6 +36,7 @@ class Jwt {
 
     verifyToken(token: string): JwtPayload | null {
         try {
+            console.log('Verifying token:', this.refreshTokenSecret,this.jwtSecret);
             const verify = jwt.verify(token, this.jwtSecret) as JwtPayload;
             console.log('Decoded token payload:', JSON.stringify(verify)); 
             return verify;

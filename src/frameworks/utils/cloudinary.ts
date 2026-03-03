@@ -13,6 +13,7 @@ class Cloudinary implements ICloudinary {
             const result = await v2.uploader.upload(image?.path, {
                 resource_type: "image"
             });
+            console.log(result);
             return result.secure_url; 
         } catch (error: any) {
             console.error("Error uploading image to Cloudinary:", error);

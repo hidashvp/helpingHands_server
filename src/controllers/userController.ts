@@ -12,6 +12,7 @@ class UserController {
     async signup(req: Request, res: Response) {
         try {
             const { name, email, password, phone } = req.body
+            
             const userData = { name, email, password, phone }
             const exists = await this.userUsecase.findUser(userData as user)
             console.log(exists)

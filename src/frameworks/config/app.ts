@@ -42,9 +42,9 @@ export const createServer = () => {
     }
 };
 
-export const startServer = () => {
+export const startServer = async () => {
     try {
-        connectDB();
+        await connectDB();
 
         const app = createServer();
 
